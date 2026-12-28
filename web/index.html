@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- One page, opened by the Android app in a WebView, a Custom Tab and the browser. It holds an AI Connect chat and
+     reports what each surface keeps: cookie, localStorage, sessionStorage and the page's lifecycle. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Connect host test</title>
+  <script src="/elements/aiconnect-elements.js" defer></script>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #18181b; background: #fafafa; }
+    main { max-width: 720px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+    h1 { font-size: 22px; margin: 0; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+    dt { color: #52525b; } dd { margin: 0; overflow-wrap: anywhere; }
+    a.back { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #18181b; color: #fff; text-decoration: none; }
+    pre { margin: 0; padding: 12px; background: #fff; border: 1px solid #e4e4e7; border-radius: 8px; font-size: 12px; white-space: pre-wrap; }
+    aiconnect-chat { --aic-inline-height: 460px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>AI Connect host test</h1>
+  <dl id="state"></dl>
+  <p style="margin:0"><a class="back" id="back">Return to the host app</a></p>
+  <aiconnect-chat variant="inline" heading="Host test chat" credit
+    system="You are a short test assistant. Answer in one sentence."
+    suggestions='["Say hello"]'></aiconnect-chat>
+  <pre id="log" aria-label="Page events"></pre>
+</main>
+<script src="/probe.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "aiconnect-android-host-sample-page",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@tensorpass/aiconnect-elements": "0.1.27"
+  }
+}
