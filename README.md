@@ -48,7 +48,7 @@ Open the app again from its icon. A new `process start` line in the log confirms
 
 ## Test another AI Connect version
 
-TensorPass 0.2.6 for Android crashes when a page on SDK 0.1.27 connects ([tensorpass/aiconnect#1245](https://github.com/tensorpass/aiconnect/issues/1245)). To test the connection with 0.1.24:
+TensorPass 0.2.6 for Android crashes when a page on SDK 0.1.27 connects ([tensorpass/aiconnect#1245](https://github.com/tensorpass/aiconnect/issues/1245)). TensorPass 0.2.8 connected with it in our test. To test the connection with 0.1.24:
 
 ```bash
 cd web && npm install --no-save @tensorpass/aiconnect-elements@0.1.24

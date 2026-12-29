@@ -9,6 +9,7 @@ AI Connect 0.1.27 (`@tensorpass/aiconnect-elements`) unless a row says 0.1.24. T
 | | Device | Android | Chrome and WebView | TensorPass app |
 | --- | --- | --- | --- | --- |
 | A | Emulator, Medium Phone, arm64 | 17 | 145.0.7632.218 | Not installed at first, then 0.2.6 |
+| B | Xiaomi 21061119AG phone | 13 | Chrome 159.0.8154.112 | 0.2.8 |
 
 ## Summary, device A
 
@@ -25,7 +26,31 @@ AI Connect 0.1.27 (`@tensorpass/aiconnect-elements`) unless a row says 0.1.24. T
 | Shares cookie and `localStorage` with Chrome | No | Yes | Yes |
 | Host app killed in the background | Page reloads; `sessionStorage` lost | Page stays as it was, `sessionStorage` kept | Page stays as it was, `sessionStorage` kept |
 
-**What this suggests:** for a site with AI Connect, a Custom Tab is the better host. It is the in-app surface that offers Use TensorPass, and the page outlives the host app. With SDK 0.1.24 it also connects to the TensorPass app and returns the visitor to the same tab. With SDK 0.1.27 the current app crashes first, wherever the page is hosted, according to [tensorpass/aiconnect#1245](https://github.com/tensorpass/aiconnect/issues/1245).
+**What this suggests:** for a site with AI Connect, a Custom Tab is the better host. It is the in-app surface that offers Use TensorPass, and the page outlives the host app. With SDK 0.1.24 it also connects to the TensorPass app and returns the visitor to the same tab. With SDK 0.1.27, the app 0.2.6 crashed after Approve on device A ([tensorpass/aiconnect#1245](https://github.com/tensorpass/aiconnect/issues/1245)). The app 0.2.8 connected with it on device B, below.
+
+## First approval from a Custom Tab, device B, 29 December 2026
+
+A phone, SDK 0.1.27 and TensorPass 0.2.8. Each run used an address the app had not seen, so it asked for approval.
+
+| | Host app killed while TensorPass asked | Host app left running |
+| --- | --- | --- |
+| Where the visitor lands after Approve | The same Custom Tab, by itself | The same Custom Tab, by itself |
+| Page | Not reloaded, `sessionStorage` kept | Not reloaded, `sessionStorage` kept |
+| Connected | Yes, "Answers with ChatGPT" | Yes, "Answers with ChatGPT" |
+| What the host app learns | Nothing. It was not restarted | "Custom tab shown", which says only that the tab is visible again |
+| TensorPass crash | None | None |
+
+One run each. No chat message was sent.
+
+1. In the first run, `am kill` ended the host app 4 seconds after TensorPass opened. The visitor approved over a minute later, after Chrome had frozen the page. The page resumed and connected. Android also asked for TensorPass's notification permission in this run, the step where 0.2.6 crashed on device A.
+2. After Approve, TensorPass opened the site's home page in a second Custom Tab for about 1.5 seconds. That is the landing AI Connect's README describes. It loaded with its own `sessionStorage`, then closed, and the first tab came back.
+3. When the visitor later left the tab, Android started the host app again and restored its screen from saved state.
+
+### "Open it here" leaves the Custom Tab
+
+With SDK 0.1.24, TensorPass first asked where to use the site. After "Open it here", the page opened again in TensorPass's own browser, with new storage, and connected there. The Custom Tab stayed behind, not connected.
+
+On the next new address, TensorPass opened its own browser without asking. After the visitor opened that page in Chrome from TensorPass, the next hand-over stayed with Chrome. So the app seems to remember the choice across addresses.
 
 ## WebView, device A, 28 December 2026
 
@@ -66,8 +91,7 @@ No chat message was sent, so these runs show a connection, not an answer. Screen
 
 ## Still to test
 
-- [ ] Custom Tab with SDK 0.1.27, once an app version fixes the crash
-- [ ] The landing after a first approval that does not crash
-- [ ] Kill the host app while the TensorPass app is still asking for approval
 - [ ] WebView: does Sign in with OpenRouter finish, and does it survive a killed host app?
-- [ ] A real phone
+- [ ] A chat answer through the connection
+- [ ] Decline instead of Approve
+- [ ] WebView and external browser on a real phone
